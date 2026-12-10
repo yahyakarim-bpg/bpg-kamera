@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=2">
 <style>
 html,body{margin:0;height:100%;background:#0b2a5c;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff}
-iframe{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;bottom:0;width:100%;height:calc(100% - env(safe-area-inset-top,0px));border:0;background:#fff}
+html,body{min-height:100vh;min-height:100dvh}body{background:linear-gradient(#0b2a5c 0,#0b2a5c 50%,#ffffff 50%,#ffffff 100%)}iframe{position:fixed;top:env(safe-area-inset-top,0px);left:0;width:100%;border:0;background:#fff;height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
 #ld{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px}
 #ld img{width:96px;height:96px;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 #ld a{color:#fff;font-weight:600}
