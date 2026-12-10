@@ -60,6 +60,12 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch
     if(first||!baru.length)return;
     navigator.serviceWorker.ready.then(function(r){baru.slice(0,3).forEach(function(x){r.showNotification('MERCU',{body:x.b+(x.s?'\n'+x.s:''),tag:x.id,icon:'icons/icon-192.png',badge:'icons/icon-192.png'})})}).catch(function(){});
   }
+  function dariApl(src){var f=document.querySelector('iframe'),w=f&&f.contentWindow;for(var i=0;i<4&&src;i++){if(src===w)return true;var p;try{p=src.parent}catch(z){return false}if(!p||p===src||p===window)return false;src=p}return false}
+  addEventListener('message',function(e){
+    if(!ok(e.origin)||!e.data||!dariApl(e.source))return;
+    if(e.data.t==='mercu_tok'){var v=e.data.v;if(v&&typeof v==='object'&&Object.keys(v).length)ls('mercu.tok',{v:v,at:e.data.at||0});else ls('mercu.tok',null);return}
+    if(e.data.t==='mercu_tok_get'){var x=ls('mercu.tok')||{};try{e.source.postMessage({t:'mercu_tok',v:x.v||null,at:x.at||0},e.origin)}catch(z){}return}
+  });
   addEventListener('message',function(e){
     if(!ok(e.origin)||!e.data||e.data.mercu!=='ntf')return;
     var n=+e.data.n||0;badge(n);ls('mercu.ntf.n',n);pop(e.data.items||[]);
