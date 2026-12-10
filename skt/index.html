@@ -21,12 +21,14 @@ html,body{min-height:100vh;min-height:100dvh}body{background:linear-gradient(#0b
 #ld a{color:#fff;font-weight:600}
 #tip{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5;background:#fff;color:#111a2e;border-radius:16px;padding:14px 16px;box-shadow:0 12px 34px rgba(0,0,0,.35);font-size:14px;line-height:1.5;display:none}
 #tip b{color:#0b2a5c}#tip button{float:right;border:0;background:#0b2a5c;color:#fff;border-radius:10px;padding:6px 12px;font:inherit;font-weight:600;margin-left:10px}
+#nt{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:6;background:#fff;color:#111a2e;border-radius:18px;padding:16px;box-shadow:0 14px 40px rgba(0,0,0,.35);font-size:14px;line-height:1.5;display:none}#nt b{color:#0b2a5c;font-size:15px}#nt .r{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}#nt button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:700}#nt .y{background:#0b2a5c;color:#fff}#nt .n{background:#eef2f8;color:#0b2a5c}
 </style>
 </head>
 <body>
 <div id="ld"><div><img src="icons/icon-180.png?v=2" alt=""><div style="font-size:12px;letter-spacing:.16em;opacity:.8;margin-top:16px">MERCU · SKT BPG 2027</div><p>Memuatkan MERCU…</p><p style="font-size:13px;opacity:.8">Jika lama, <a id="direct" href="#" target="_top">buka terus</a>.</p></div></div>
 <iframe id="app" title="MERCU" allow="clipboard-write" referrerpolicy="no-referrer"></iframe>
 <div id="tip"></div>
+<div id="nt" role="dialog" aria-label="Notifikasi MERCU"><b>Hidupkan notifikasi MERCU?</b><div>Bilangan makluman akan dipaparkan pada ikon MERCU di skrin utama, dan anda akan dimaklumkan apabila SKT anda disemak, dipinda atau disahkan.</div><div class="r"><button class="n" id="ntn">Nanti</button><button class="y" id="nty">Benarkan</button></div></div>
 <script>
 var URL_APP='https://script.google.com/macros/s/AKfycbw4ZYuAKCBBt3K09Jmp9i5qKpTslmK9BtllDPJ01r57JmVo3VjWSLDcij2JnTCTgQ/exec';
 document.getElementById('direct').href=URL_APP;
@@ -39,9 +41,34 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch
   var android=/Android/.test(ua);
   if((!ios&&!android)||standalone||seen)return;
   var t=document.getElementById('tip');
-  t.innerHTML=ios?'<button id="tipx">Faham</button><b>Pasang sebagai aplikasi:</b> tekan butang <b>Kongsi</b> (petak dengan anak panah ke atas), kemudian pilih <b>Add to Home Screen</b>.':'<button id="tipx">Tutup</button><b>Aplikasi Android:</b> <a href="SKT-BPG.apk" style="color:#1f4e9c;font-weight:700">muat turun APK SKT BPG</a>, atau tekan menu ⋮ › <b>Add to Home screen</b>.';
+  t.innerHTML=ios?'<button id="tipx">Faham</button><b>Pasang sebagai aplikasi:</b> tekan butang <b>Kongsi</b> (petak dengan anak panah ke atas), kemudian pilih <b>Add to Home Screen</b>.':'<button id="tipx">Tutup</button><b>Pasang sebagai aplikasi:</b> tekan menu <b>⋮</b> di Chrome, kemudian pilih <b>Pasang aplikasi</b> atau <b>Tambah ke skrin utama</b>.';
   t.style.display='block';
   document.getElementById('tipx').onclick=function(){t.style.display='none';try{localStorage.setItem('skt.tip','1')}catch(e){}};
+})();
+</script>
+<script>
+(function(){
+  var ok=function(o){return /\.googleusercontent\.com$/.test(o)||o==='https://script.google.com'};
+  var st=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+  var ls=function(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+  function badge(n){try{if(!navigator.setAppBadge)return;n?navigator.setAppBadge(n):navigator.clearAppBadge()}catch(e){}}
+  function pop(items){
+    if(!('Notification' in window)||Notification.permission!=='granted'||!navigator.serviceWorker)return;
+    var done=ls('mercu.ntf.done');var first=!done;done=done||[];
+    var baru=items.filter(function(x){return done.indexOf(x.id)<0});
+    ls('mercu.ntf.done',done.concat(baru.map(function(x){return x.id})).slice(-300));
+    if(first||!baru.length)return;
+    navigator.serviceWorker.ready.then(function(r){baru.slice(0,3).forEach(function(x){r.showNotification('MERCU',{body:x.b+(x.s?'\n'+x.s:''),tag:x.id,icon:'icons/icon-192.png',badge:'icons/icon-192.png'})})}).catch(function(){});
+  }
+  addEventListener('message',function(e){
+    if(!ok(e.origin)||!e.data||e.data.mercu!=='ntf')return;
+    var n=+e.data.n||0;badge(n);ls('mercu.ntf.n',n);pop(e.data.items||[]);
+  });
+  var c=document.getElementById('nt');
+  var tanya=('Notification' in window)&&Notification.permission==='default'&&(st||/Android/.test(navigator.userAgent))&&!(Date.now()-(ls('mercu.ntf.later')||0)<6048e5);
+  if(tanya)setTimeout(function(){c.style.display='block'},4000);
+  document.getElementById('ntn').onclick=function(){c.style.display='none';ls('mercu.ntf.later',Date.now())};
+  document.getElementById('nty').onclick=function(){c.style.display='none';try{var p=Notification.requestPermission(function(){});if(p&&p.then)p.then(function(r){if(r==='granted')badge(ls('mercu.ntf.n')||0)})}catch(e){}};
 })();
 </script>
 </body>
