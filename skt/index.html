@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=2">
 <style>
 html,body{margin:0;height:100%;background:#0b2a5c;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff}
-html,body{min-height:100vh;min-height:100dvh}body{background:#0b2a5c}iframe{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;bottom:0;width:100%;border:0;background:#0b2a5c;height:auto}#sab{position:fixed;left:0;bottom:0;width:1px;height:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none}
+html,body{min-height:100vh;min-height:100dvh}body{background:#0b2a5c}#apw{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;bottom:0;background:#0b2a5c}#apw iframe{display:block;width:100%;height:100%;border:0;background:#0b2a5c}#sab{position:fixed;left:0;bottom:0;width:1px;height:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none}
 #ld{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px}
 #ld img{width:96px;height:96px;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 #ld a{color:#fff;font-weight:600}
@@ -26,7 +26,7 @@ html,body{min-height:100vh;min-height:100dvh}body{background:#0b2a5c}iframe{posi
 </head>
 <body>
 <div id="ld"><div><img src="icons/icon-180.png?v=2" alt=""><div style="font-size:12px;letter-spacing:.16em;opacity:.8;margin-top:16px">MERCU · SKT BPG 2027</div><p>Memuatkan MERCU…</p><p style="font-size:13px;opacity:.8">Jika lama, <a id="direct" href="#" target="_top">buka terus</a>.</p></div></div>
-<iframe id="app" title="MERCU" allow="clipboard-write" referrerpolicy="no-referrer"></iframe>
+<div id="apw"><iframe id="app" title="MERCU" allow="clipboard-write" referrerpolicy="no-referrer"></iframe></div>
 <div id="tip"></div>
 <div id="sab"></div>
 <div id="nt" role="dialog" aria-label="Notifikasi MERCU"><b>Hidupkan notifikasi MERCU?</b><div>Bilangan makluman akan dipaparkan pada ikon MERCU di skrin utama, dan anda akan dimaklumkan apabila SKT anda disemak, dipinda atau disahkan.</div><div class="r"><button class="n" id="ntn">Nanti</button><button class="y" id="nty">Benarkan</button></div></div>
